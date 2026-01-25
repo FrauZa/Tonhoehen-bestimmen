@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Notenchampion - Lerne die Noten!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>Willkommen beim Notenchampion!</h1>
+            <p>Wähle einen Bereich aus und versuche in 3 Minuten so viele Noten wie möglich zu erkennen.</p>
+            <div class="mode-selection">
+                <button class="mode-btn restart-btn" data-mode="stammtöne">Stammtöne lesen</button>
+                <button class="mode-btn restart-btn" data-mode="kreuze">Vorzeichen Kreuz (#)</button>
+                <button class="mode-btn restart-btn" data-mode="be">Vorzeichen b (♭)</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <button id="back-btn" class="back-btn">← Zurück</button>
+                <span id="time-text">3:00</span>
+                <div class="timer-container">
+                    <div id="timer-bar"></div>
+                </div>
+                <div class="score">Punkte: <span id="current-score">0</span></div>
+            </div>
+
+            <button id="hint-btn" class="hint-toggle">Tipp: Wo ist C1?</button>
+
+            <div class="main-game-area">
+                <div id="hint-container">
+                    <p>Referenz: C1</p>
+                    <img src="assets/c1.jpg" alt="Note C1" class="hint-img">
+                </div>
+
+                <div class="note-display">
+                    <img id="note-image" src="" alt="Note">
+                </div>
+            </div>
+
+            <div id="feedback"></div>
+
+            <div class="button-grid">
+                <button class="note-btn" data-note="C">C</button>
+                <button class="note-btn" data-note="D">D</button>
+                <button class="note-btn" data-note="E">E</button>
+                <button class="note-btn" data-note="F">F</button>
+                <button class="note-btn" data-note="G">G</button>
+                <button class="note-btn" data-note="A">A</button>
+                <button class="note-btn" data-note="H">H</button>
+            </div>
+
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <h2>Super gemacht!</h2>
+            <p id="final-result-text">Du hast 0 von 0 richtig erkannt!</p>
+            <button id="restart-btn" class="restart-btn">Nochmal spielen</button>
+        </div>
+
+        <script src="app.js"></script>
+</body>
+
+</html>
